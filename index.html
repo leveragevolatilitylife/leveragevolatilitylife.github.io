@@ -315,6 +315,15 @@
     color: var(--text-tertiary);
     max-width: 640px;
   }
+  .visit-stats{
+    margin: -22px 0 36px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-tertiary);
+    text-align: right;
+    letter-spacing: 0.02em;
+  }
+  .visit-stats[hidden]{ display:none; }
   footer .links{
     font-family: var(--font-mono);
     font-size: 12px;
@@ -476,10 +485,35 @@
     <p class="disclaimer">本網站與所連結頁面之內容僅為個人資料整理與策略追蹤工具,不構成任何投資建議。</p>
     <div class="links"><span id="footYear"></span></div>
   </footer>
+  <div class="visit-stats" id="visitStats" hidden>累計造訪人數 <span id="statUv">–</span> · 造訪次數 <span id="statPv">–</span></div>
 </div>
 
 <script>
   document.getElementById('footYear').textContent = new Date().getFullYear() + ' · Personal Project';
+
+  /* 造訪統計（GoatCounter，不使用 Cookie）。申請後把站台代碼填進 GC_CODE 即啟用；留空則不載入、不顯示。 */
+  (function(){
+    var GC_CODE = '';
+    if (!GC_CODE) return;
+    var base = 'https://' + GC_CODE + '.goatcounter.com';
+    var box = document.getElementById('visitStats');
+    var sc = document.createElement('script');
+    sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
+    sc.setAttribute('data-goatcounter', base + '/count');
+    document.head.appendChild(sc);
+    function show(){
+      fetch(base + '/counter/TOTAL.json', { cache: 'no-store' })
+        .then(function(r){ if (!r.ok) throw 0; return r.json(); })
+        .then(function(j){
+          if (!j || j.count == null) return;
+          document.getElementById('statUv').textContent = j.count_unique != null ? j.count_unique : '–';
+          document.getElementById('statPv').textContent = j.count;
+          box.hidden = false;
+        })
+        .catch(function(){});
+    }
+    setTimeout(show, 1500);
+  })();
 </script>
 
 </body>
