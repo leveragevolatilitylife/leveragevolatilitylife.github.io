@@ -338,8 +338,8 @@
     height: 100%;
     z-index: 0;
     pointer-events: none;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
-            mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
   }
   .wrap{ position: relative; z-index: 1; }
 
@@ -567,9 +567,9 @@
       return a;
     }
     var layers = [
-      { s: makeSeries(2400, 5), speed: 14, base: 0.62, amp: 1.4, rgb: '201,128,95', alpha: 0.55, w: 1.6 },
-      { s: makeSeries(2400, 4), speed: 24, base: 0.74, amp: 1.8, rgb: '52,211,153', alpha: 0.38, w: 1.4 },
-      { s: makeSeries(2400, 6), speed: 9,  base: 0.48, amp: 1.1, rgb: '138,151,166', alpha: 0.30, w: 1.2 }
+      { s: makeSeries(2400, 5), speed: 14, base: 0.62, amp: 1.4, rgb: '232,156,118', alpha: 0.95, w: 2.2 },
+      { s: makeSeries(2400, 4), speed: 24, base: 0.74, amp: 1.8, rgb: '74,235,175', alpha: 0.75, w: 1.9 },
+      { s: makeSeries(2400, 6), speed: 9,  base: 0.48, amp: 1.1, rgb: '176,190,206', alpha: 0.55, w: 1.5 }
     ];
     var STEP = 6;
     function resize(){
@@ -582,7 +582,7 @@
     function draw(tm){
       ctx.clearRect(0, 0, W, H);
       // 極淡點陣
-      ctx.fillStyle = 'rgba(138,151,166,0.14)';
+      ctx.fillStyle = 'rgba(176,190,206,0.22)';
       for (var gx = 40; gx < W; gx += 80) for (var gy = 40; gy < H; gy += 80) ctx.fillRect(gx, gy, 1.2, 1.2);
       layers.forEach(function(L, li){
         var off = tm * L.speed;                    // 像素位移
@@ -599,10 +599,10 @@
           lastY = y;
         }
         ctx.strokeStyle = 'rgba(' + L.rgb + ',' + L.alpha + ')';
-        ctx.lineWidth = L.w; ctx.lineJoin = 'round'; ctx.stroke();
+        ctx.lineWidth = L.w; ctx.lineJoin = 'round'; ctx.shadowColor = 'rgba(' + L.rgb + ',0.55)'; ctx.shadowBlur = 8; ctx.stroke(); ctx.shadowBlur = 0;
         // 浮動亮點
         var pulse = 0.55 + 0.45 * Math.sin(tm * 2 + li);
-        ctx.fillStyle = 'rgba(' + L.rgb + ',' + (0.6 * pulse + 0.15) + ')';
+        ctx.fillStyle = 'rgba(' + L.rgb + ',' + (0.75 * pulse + 0.25) + ')';
         ctx.beginPath(); ctx.arc(headX, headY, 2.8, 0, 6.2832); ctx.fill();
         ctx.strokeStyle = 'rgba(' + L.rgb + ',' + (0.12 * pulse) + ')';
         ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(headX, headY, 2.2 + 5 * pulse, 0, 6.2832); ctx.stroke();
